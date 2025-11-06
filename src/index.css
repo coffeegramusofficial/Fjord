@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 5%;
+    --foreground: 40 15% 85%;
+    --card: 0 0% 8%;
+    --card-foreground: 40 15% 85%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 40 15% 85%;
+    --primary: 15 50% 35%;
+    --primary-foreground: 40 15% 85%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 40 15% 85%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 40 10% 50%;
+    --accent: 15 50% 35%;
+    --accent-foreground: 40 15% 85%;
+    --destructive: 0 70% 40%;
+    --destructive-foreground: 40 15% 85%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 15 50% 35%;
+    --radius: 0.25rem;
+    
+    --font-title: 'Cinzel', serif;
+    --font-menu: 'Marcellus SC', serif;
+    --font-body: 'IM Fell English', serif;
+  }
+  
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply antialiased text-foreground;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(ellipse at center, #0f0d0d 0%, #000000 100%);
+    font-family: var(--font-body);
+    letter-spacing: 0.3px;
+  }
+  
+  h1, h2, h3 {
+    font-family: var(--font-title);
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+}
+
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+@layer components {
+  .btn-stone {
+    background: 
+      linear-gradient(135deg, rgba(85, 75, 70, 0.95) 0%, rgba(60, 52, 48, 0.98) 50%, rgba(45, 40, 37, 1) 100%),
+      linear-gradient(45deg, rgba(100, 88, 82, 0.25) 25%, transparent 25%, transparent 75%, rgba(100, 88, 82, 0.25) 75%, rgba(100, 88, 82, 0.25)),
+      linear-gradient(45deg, rgba(100, 88, 82, 0.25) 25%, transparent 25%, transparent 75%, rgba(100, 88, 82, 0.25) 75%, rgba(100, 88, 82, 0.25));
+    background-size: 100% 100%, 10px 10px, 10px 10px;
+    background-position: 0 0, 0 0, 5px 5px;
+    box-shadow: 
+      inset 0 2px 4px rgba(0, 0, 0, 0.5),
+      inset 0 -2px 3px rgba(120, 105, 98, 0.3),
+      0 4px 8px rgba(0, 0, 0, 0.6),
+      0 1px 2px rgba(140, 125, 115, 0.2);
+    border: 2px solid rgba(90, 78, 72, 0.9);
+    border-top-color: rgba(120, 105, 98, 0.8);
+    border-left-color: rgba(105, 92, 85, 0.85);
+    position: relative;
+    transition: all 0.15s ease-in-out;
+  }
+
+  .btn-stone::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(140, 125, 115, 0.15) 0%,
+      transparent 30%,
+      transparent 70%,
+      rgba(40, 35, 32, 0.25) 100%
+    );
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .btn-stone:hover:not(:disabled) {
+    background: 
+      linear-gradient(135deg, rgba(95, 83, 77, 0.95) 0%, rgba(70, 61, 56, 0.98) 50%, rgba(55, 48, 45, 1) 100%),
+      linear-gradient(45deg, rgba(110, 96, 89, 0.25) 25%, transparent 25%, transparent 75%, rgba(110, 96, 89, 0.25) 75%, rgba(110, 96, 89, 0.25)),
+      linear-gradient(45deg, rgba(110, 96, 89, 0.25) 25%, transparent 25%, transparent 75%, rgba(110, 96, 89, 0.25) 75%, rgba(110, 96, 89, 0.25));
+    background-size: 100% 100%, 10px 10px, 10px 10px;
+    background-position: 0 0, 0 0, 5px 5px;
+    box-shadow: 
+      inset 0 2px 5px rgba(0, 0, 0, 0.6),
+      inset 0 -2px 4px rgba(130, 113, 105, 0.35),
+      0 6px 12px rgba(0, 0, 0, 0.7),
+      0 2px 4px rgba(150, 133, 122, 0.25);
+  }
+
+  .btn-stone:active:not(:disabled) {
+    box-shadow: 
+      inset 0 3px 6px rgba(0, 0, 0, 0.7),
+      inset 0 -1px 2px rgba(100, 88, 82, 0.2),
+      0 2px 4px rgba(0, 0, 0, 0.5);
+    transform: translateY(1px);
+  }
+
+  .btn-stone-amber {
+    background: 
+      linear-gradient(135deg, rgba(130, 85, 55, 0.95) 0%, rgba(100, 65, 42, 0.98) 50%, rgba(75, 50, 32, 1) 100%),
+      linear-gradient(45deg, rgba(145, 100, 70, 0.25) 25%, transparent 25%, transparent 75%, rgba(145, 100, 70, 0.25) 75%, rgba(145, 100, 70, 0.25)),
+      linear-gradient(45deg, rgba(145, 100, 70, 0.25) 25%, transparent 25%, transparent 75%, rgba(145, 100, 70, 0.25) 75%, rgba(145, 100, 70, 0.25));
+    background-size: 100% 100%, 10px 10px, 10px 10px;
+    background-position: 0 0, 0 0, 5px 5px;
+    box-shadow: 
+      inset 0 2px 4px rgba(0, 0, 0, 0.5),
+      inset 0 -2px 3px rgba(160, 115, 80, 0.3),
+      0 4px 8px rgba(0, 0, 0, 0.6),
+      0 1px 2px rgba(180, 130, 90, 0.25);
+    border: 2px solid rgba(115, 75, 50, 0.9);
+    border-top-color: rgba(145, 100, 70, 0.8);
+    border-left-color: rgba(130, 88, 60, 0.85);
+  }
+
+  .btn-stone-amber:hover:not(:disabled) {
+    background: 
+      linear-gradient(135deg, rgba(145, 95, 62, 0.95) 0%, rgba(115, 75, 50, 0.98) 50%, rgba(88, 58, 38, 1) 100%),
+      linear-gradient(45deg, rgba(160, 110, 77, 0.25) 25%, transparent 25%, transparent 75%, rgba(160, 110, 77, 0.25) 75%, rgba(160, 110, 77, 0.25)),
+      linear-gradient(45deg, rgba(160, 110, 77, 0.25) 25%, transparent 25%, transparent 75%, rgba(160, 110, 77, 0.25) 75%, rgba(160, 110, 77, 0.25));
+    background-size: 100% 100%, 10px 10px, 10px 10px;
+    background-position: 0 0, 0 0, 5px 5px;
+    box-shadow: 
+      inset 0 2px 5px rgba(0, 0, 0, 0.6),
+      inset 0 -2px 4px rgba(175, 125, 88, 0.35),
+      0 6px 12px rgba(0, 0, 0, 0.7),
+      0 2px 4px rgba(195, 140, 98, 0.3);
+  }
+
+  .btn-stone-red {
+    background: 
+      linear-gradient(135deg, rgba(110, 50, 42, 0.95) 0%, rgba(85, 38, 32, 0.98) 50%, rgba(65, 28, 24, 1) 100%),
+      linear-gradient(45deg, rgba(125, 65, 55, 0.25) 25%, transparent 25%, transparent 75%, rgba(125, 65, 55, 0.25) 75%, rgba(125, 65, 55, 0.25)),
+      linear-gradient(45deg, rgba(125, 65, 55, 0.25) 25%, transparent 25%, transparent 75%, rgba(125, 65, 55, 0.25) 75%, rgba(125, 65, 55, 0.25));
+    background-size: 100% 100%, 10px 10px, 10px 10px;
+    background-position: 0 0, 0 0, 5px 5px;
+    box-shadow: 
+      inset 0 2px 4px rgba(0, 0, 0, 0.6),
+      inset 0 -2px 3px rgba(140, 70, 58, 0.3),
+      0 4px 8px rgba(0, 0, 0, 0.6),
+      0 1px 2px rgba(155, 80, 68, 0.25);
+    border: 2px solid rgba(95, 42, 36, 0.9);
+    border-top-color: rgba(120, 60, 50, 0.8);
+    border-left-color: rgba(108, 52, 44, 0.85);
+  }
+
+  .btn-stone-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: 
+      inset 0 1px 2px rgba(0, 0, 0, 0.4),
+      0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+}
